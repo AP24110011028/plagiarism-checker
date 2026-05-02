@@ -1,0 +1,3 @@
+Machine learning models use neural networks for data analysis and classification.
+These models learn useful patterns from training data and improve optimization results.
+Academic submissions should explain algorithms in original words.

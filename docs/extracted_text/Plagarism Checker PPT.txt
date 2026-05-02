@@ -1,0 +1,179 @@
+DESIGN  AND  ANALYSISOF  ALGORITHMS
+DESIGN AND ANALYSISOF ALGORITHMS
+
+Topic :
+ PLAGARISM CHECKER
+ USING KMP AND BOYER  MOORE ALGORITHMS 
+Group Members :
+Mohammad Zayed Shaik    - AP24110011020
+ALINA TAHWISH SHEIKH    - AP24110011025
+Appidi Poojitha                        - AP24110011028
+Kanukollu Akhil                        - AP24110011032
+Puja Hansika Sadhu              - AP24110011033
+
+INTRODUCTION :
+Plagiarism checking involves identifying identical or reused text across multiple
+documents. This project explores how classic string-matching algorithms can
+be applied to detect textual similarity. We implement the Knuth–Morris–Pratt
+(KMP) and Boyer–Moore (BM) algorithms to compare their speed and accuracy.
+The focus is algorithmic efficiency rather than large-scale AI detection. Both
+methods are benchmarked on pre-processed text blocks. Our goal is to
+demonstrate how DAA concepts translate to real-world applications.
+Analyze and compare two linear-time string-matching algorithms.
+It build a modular plagiarism detection pipeline using C.
+Quantify runtime, memory usage, and matching accuracy.
+Verify theoretical complexity with experimental data.
+Illustrate the link between classical algorithms and modern plagiarism tools.
+Produce measurable results that justify algorithm selection.
+OBJECTIVE :
+
+
+ SYSTEM WORKFLOW :
+Input documents are cleaned, tokenized, and divided into n-gram word blocks.
+Each block becomes a search pattern for the algorithms.
+KMP and BM scan the source files for matching sequences.
+Matched patterns contribute to an overall similarity score.
+Results are displayed with per-source and average percentages.
+The workflow mirrors the basic logic of larger plagiarism-detection systems.
+Existing plagiarism tools hide their algorithms behind proprietary systems.
+We aim to design a transparent, efficient alternative using core DAA principles.
+The system must detect overlapping sequences of words between documents.
+It should compute similarity using pattern-matching logic rather than machine
+learning.
+We evaluate performance, scalability, and complexity of both algorithms.
+Ultimately, the problem is to find copied content quickly and accurately
+PROBLEM STATEMENT :
+
+
+KMP ALGORITHM : 
+KMP is a linear-time string-matching algorithm that finds occurrences of a pattern inside a text
+without re-checking characters unnecessarily.
+
+BOYER MOORE ALGOTITHM : 
+Boyer–Moore is a fast string-matching algorithm that often outperforms KMP in practice by skipping
+large sections of text. It scans the pattern from right to left, allowing big jumps on mismatches.
+
+Category Metric KMP Algorithm Boyer–Moore Algorithm
+Time Complexity Best Case O(n + m) O(n / m) (sub-linear)
+Average Case O(n + m) O(n / m) (fast due to skips)
+Worst Case O(n + m) O(n × m)
+Search Direction Left → Right Right → Left
+Space Complexity Auxiliary Space O(m) O(m + alphabet_size)
+Required Tables Prefix Table Bad-Character + Good-Suffix
+Tables
+Memory Usage Low Moderate
+COMPLEXITY ANALYSIS :
+
+
+ ALGORITHM PLAGIARISM DETECTION :
+(Using KMP & Boyer–Moore)
+Step 1 – Input:
+           Load the student’s file and one or more source files.
+Step 2 – Preprocessing:
+           Clean text → lowercase → remove symbols → normalize spaces → split into words → form n-grams.
+Step 3 – Choose Algorithm:
+            Select either KMP or Boyer–Moore for pattern matching.
+Step 4 – Matching:
+            For each n-gram, search in source documents using the selected algorithm:
+KMP: build prefix table, match left→right, skip mismatches efficiently.
+Boyer–Moore: use bad-character rule, match right→left, skip large sections.
+Step 5 – Similarity:
+           Similarity(%) = (Matched n-grams / Total n-grams) x 100
+Step 6 – Output:
+           Display similarity for each source + overall percentage. 
+
+
+INTEGRATION INTO PLAGIARISM DETECTION :-
+Preprocessing converts documents into normalized lowercase text.
+N-grams of 5 words are extracted to improve context matching.
+KMP and BM search these chunks across source documents.
+Each successful match increases the plagiarism count.
+Similarity % = (matched n-grams / total n-grams) × 100.
+This numeric output represents plagiarism intensity.
+RESULTS AND OBSERVATIONS :-
+Boyer–Moore outperforms KMP for long or diverse texts.
+KMP remains superior for repetitive or small inputs.
+Execution time increases linearly with document size.
+Both algorithms detected all direct matches accurately.
+BM’s preprocessing cost is offset by its skip efficiency.
+Experimental results validate theoretical expectations.
+
+Feature Our Plagiarism Checker (KMP + BM) Turnitin Grammarly
+Technique Used Exact string matching using KMP &
+Boyer–Moore AI, NLP, semantic fingerprinting AI, NLP, grammar + semantic similarity
+Detection Ability Detects exact copies only Detects exact + paraphrased + idea-level
+plagiarism
+Detects paraphrasing, rewriting, idea
+similarity
+Database Size Local files only Massive global academic database
+(journals, web, student papers)
+Cloud-based database + language
+models
+Paraphrase Detection ❌  Not supported ✔  Strong paraphrase detection ✔  Good paraphrase/rewriting detection
+Complexity / Algorithms Predictable linear-time algorithmsProprietary multi-layer AI modelsNeural networks + semantic analysis
+Requires Internet ❌  No ✔  Yes ✔  Yes
+Transparency ✔  Fully transparent & explainable❌  Black-box system ❌  Black-box (AI-based)
+Cost Free (open implementation) Paid (institutional subscription) Paid (premium features)
+Speed Fast for small/medium texts Slower but thorough Fast for grammar + plagiarism
+Use Case Educational demo, exact-match analysisAcademic integrity checking Writing help + plagiarism check
+COMPARISON WITH REAL TOOLS :
+
+A
+D
+V
+A
+N
+T
+A
+G
+E
+S 
+Detects only exact matches, not paraphrasing or synonyms.
+Cannot understand meaning, context, or writing style.
+Limited to local text files; no large database support.
+No semantic or AI-based detection capabilities.
+Struggles with rewritten or rearranged content.
+Not suitable for large-scale academic plagiarism detection.
+Very simple and lightweight plagiarism checker.
+Fast and deterministic results using KMP and Boyer–Moore.
+Low cost — no internet, database, or subscription required.
+Algorithms are easy to implement, test, and explain.
+Good for learning and comparing algorithmic performance.
+Offers full transparency since every step is visible and controllable.
+L
+I
+M
+I
+T
+A
+T
+I
+O
+N
+S
+
+FUTURE ENHANCEMENTS :
+Add shingling and rolling hash techniques to detect near-duplicate text even when small
+changes are made.
+Use Locality-Sensitive Hashing (LSH) to speed up comparisons across many documents.
+Introduce synonym mapping and stop-word filtering to improve partial paraphrase
+detection.
+Include semantic similarity methods (like lightweight sentence embeddings) to catch
+rewritten content.
+Create a web-based interface for easier user interaction and demonstration.
+These improvements will expand the system from exact matching to more intelligent, real-
+world plagiarism detection.
+
+
+CONCLUSION :
+The project successfully implements plagiarism detection using KMP and Boyer–Moore
+algorithms. Experimental results confirm the theoretical behavior of both algorithms in real
+text data. Boyer–Moore performs faster for longer patterns, while KMP provides stable linear
+performance in all cases. The system works well for detecting exact matches and
+demonstrates the practical value of DAA algorithms. Although limited in handling
+paraphrasing, it creates a strong base for adding advanced features. This project shows how
+classical algorithms can evolve toward modern, AI-supported plagiarism detection systems.
+
+
+T H A N K  Y O U
+THANK YOU

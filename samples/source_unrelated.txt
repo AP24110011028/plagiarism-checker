@@ -1,0 +1,3 @@
+Database systems organize records into tables and support queries.
+Web development uses markup, styling, and scripts to create interactive pages.
+Operating systems manage processes, memory, and files.

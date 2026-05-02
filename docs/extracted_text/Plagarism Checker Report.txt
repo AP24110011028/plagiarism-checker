@@ -1,0 +1,729 @@
+ 1  
+ 
+ 
+ 
+ 
+ 
+ 
+PROJECT TITLE 
+Plagiarism or Keyword Detection in Educational Systems using KMP 
+and Boyer-Moore Pattern Matching Algorithms 
+ 
+ 
+COURSE 
+Design And Analysis Of Algorithms 
+ 
+ 
+TEAM MEMBERS 
+Mohammad Zayed Shaik - AP24110011020 
+Alina Tahwish Abdul Javed Sheikh -  AP24110011025 
+Appidi Poojitha – AP24110011028 
+Kanukollu Akhil – AP24110011032 
+Puja Hansika Sadhu – AP24110011033 
+ 
+SUBMITTED TO 
+Md.Nasir 
+ 
+ 
+SRM UNIVERSITY AP 
+Amaravati, Andhra Pradesh 
+  
+
+
+ 2  
+ 
+ACKNOWLEDGEMENTS : 
+I would like to express my sincere gratitude to all those who have supported and 
+guided me throughout the successful completion of this project. Their 
+encouragement, expertise, and assistance have played a significant role in shaping 
+the outcome of this work. 
+First and foremost, I extend my heartfelt thanks to the Vice Chancellor and the 
+Dean of SRM University, AP, for providing a supportive academic environment, 
+excellent infrastructure, and the necessary facilities to undertake this project. 
+Their vision and leadership have created an atmosphere that fosters innovation 
+and academic excellence. 
+I would also like to thank my Industry Mentor, whose valuable insights, practical 
+guidance, and constructive suggestions greatly contributed to enhancing the 
+quality,relevance, and applicability of the project. The real -world perspective 
+provided by my mentor helped me bridge the gap between theoretical knowledge 
+and practical implementation. 
+My deepest gratitude goes to my Faculty Mentor, Dr. Md.Nasir sir, for his 
+constant encouragement, continuous guidance, and detailed feedback throughout 
+the course of this project. His mentorship has been instrumental in helping me 
+understand complex concepts, refine my approach, and successfully implement 
+the project. His patience, dedication, and expertise have inspired me to strive for 
+excellence. 
+I would also like to acknowledge the support of faculty members and technical 
+staff of the Department of Computer Science and Engineering, who provided 
+timely assistance and resources whenever required. Their cooperation ensured 
+smooth progress during the different stages of this work. 
+A special thanks goes to my classmates and friends, who stood by me with 
+encouragement, motivation, and collaboration. Their companionship and 
+constructive discussions helped me overcome challenges and made this journey 
+enjoyable and memorable. 
+Finally, I am grateful to my family, whose unwavering support, moral 
+encouragement, and constant motivation gave me the strength to complete this 
+project successfully. Their belief in me has been a source of inspiration 
+throughout this endeavor 
+  
+
+ 3  
+ 
+CERTIFICATE 
+ 
+ 
+ 
+This is to certify that the project entitled “ Plagiarism or Keyword 
+DetectionEducational Systems using KMP and Boyer -Moore Pattern 
+Matching Algorithms” has been successfully completed by  Mohammad 
+ZayeShaik - AP24110011020,Alina Tahwish Abdul Javed Sheikh 
+AP24110011025,Appidi Poojitha  – AP24110011028,Kanukollu Akhil  – 
+AP24110011032,Puja Hansika Sadhu – AP24110011033.as a required academic 
+component of the course CSE 204 - Design And Analysis Of Algorithms .during 
+Semester 3 of Academic Year 2025–26 in the Department of Computer Science 
+and Engineering at SRM University, AP. This work was executed under the 
+guidance of the undersigned and is deemed to have successfully met all course 
+requirements 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+(Signature of the Course Instructor) 
+Dr. Md.Nasir 
+Assistant Professor 
+Department of Computer Science and Engineering 
+SRM University, AP  
+
+ 4  
+ 
+ 
+ 
+ 
+ 
+TABLE OF CONTENTS 
+ 
+1. ABSTRACT ............................................. 5 
+ 
+2. INTRODUCTION.................................................. 5 
+ 
+3. OBJECTIVES...................................6-7 
+ 
+4. BACKGROUND STUDY ..................................... 7-8 
+ 
+5. METHODOLOGY .............................................. 8-10 
+ 
+6. SYSTEM ARCHITECTURE / BLOCK DIAGRAM ...12-13 
+ 
+7. APPLICATION / ADOPTION ............................... 13-14 
+ 
+8. EXPERIMENTS AND RESULTS ............................. 14-16 
+ 
+9. ADVANTAGES AND LIMITATIONS ..................... 16-17 
+ 
+10. FUTURE SCOPE ............................................ 17-18 
+ 
+11. CONCLUSION ............................................... 19 
+ 
+12. REFERENCES ............................................... 19-20 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 5  
+ 
+1.ABSTRACT 
+ 
+The following report describes developing a plagiarism and keyword detection 
+system, specially developed for educational fields, using the algorithms of KMP 
+and Boyer–Moore pattern matching. The goal was to check similarity and 
+repetition in academic documents of higher education like assignments, reports, 
+and research papers. These efficient string-matching algorithms will enable the 
+system to detect copied text or some particular keywords within large textual 
+data, reducing time and complexity compared to manual matching. This project 
+demonstrates how approaches based on algorithms may serve to enhance 
+academic integrity, reduce plagiarism automatically, and assist teachers in 
+evaluating originality in student submissions. 
+ 
+2. INTRODUCTION 
+ 
+In the modern educational environment, it is challenging to uphold academic 
+integrity because of the widespread availability of digital resources. resources. 
+Students can easily access online material that often invites plagiarism—content 
+copying without a cknowledgement. Manual detection of plagiarism is 
+cumbersome and unreliable when volumes of data are large. Hence, automated 
+systems are required in order to assure originality and fairness in academic work. 
+ 
+This project attempts to implement a plagiarism and keyword detection system 
+utilizing the string pattern-matching algorithms known as the Knuth-Morris-Pratt 
+and Boyer-Moore algorithms. Since these algorithms are designed to be highly 
+efficient and have lo w time complexities in searching for patterns within text 
+strings, KMP uses a pre -processing table which allows it to skip redundant 
+comparisons. The Boyer-Moore algorithm searches more efficiently by skipping 
+unnecessary characters. In this regard, both a re ideally suited for large -scale 
+textual comparisons. 
+ 
+This study investigates how these algorithms can be integrated into an 
+automated tool that would scan documents for identical or closely matching 
+phrases. Such systems not only help educators detect plagiarism but also assist 
+in keyword-based analysis for academic and research purposes. By doing so, the 
+group aims to bridge theoretical algorithmic concepts with real-world 
+applications that promote academic integrity in educational institutions 
+ 
+ 
+  
+
+ 6  
+ 
+3.OBJECTIVES 
+The main goal of this project is to create and execute an effective plagiarism or 
+keyword detection system tailored for educational use, utilizing the KMP (Knuth-
+Morris-Pratt) and Boyer-Moore algorithms for string pattern matching. To reach 
+this aim, the project highlights several specific objectives: 
+ 
+3.1. Creating an Algorithm for Plagiarism Detection 
+The main goal of this project is to develop a system that can independently find 
+cases of copied or duplicated material within various documents. The tool will 
+take text files as input and analyze them either sentence by sentence or section by 
+section, usi ng efficient string matching algorithms to spot similarities. This 
+method reduces the reliance on manual checks and helps ensure fair evaluations 
+for students. 
+ 
+3.2. Implementation of the KMP and Boyer-Moore Algorithms for 
+Pattern Matching 
+ 
+We will develop and evaluate both the KMP and Boyer-Moore algorithms within 
+our system. 
+ 
+The KMP algorithm first processes the pattern by creating a “prefix table” (LPS 
+array), which helps eliminate the need to recheck segments that have already been 
+matched, thereby enhancing overall efficiency. 
+ 
+On the other hand, the Boyer-Moore algorithm employs strategies such as the bad 
+character rule and the good suffix rule to bypass unnecessary comparisons, 
+allowing it to perform faster in many practical scenarios. 
+ 
+Our objective is to utilize both algorithms on an identical dataset and analyze their 
+effectiveness in detecting plagiarism or identifying keywords. 
+ 
+3.3. To evaluate and assess the algorithms' performances. 
+ 
+The project will measure each algorithm's performance under various conditions. 
+The parameters which will provide information on the performances will include: 
+Time to execute: The duration it takes for each algorithm to process the same 
+input text. 
+Memory Usage: The amount systems memory usage by each algorithm. 
+Accuracy: The degree to which each algorithm correctly detects the match or 
+similar patterns. 
+This comparison will better inform the researchers as to which of the algorithms 
+can be used for plagiarism detection in education systems. 
+
+ 7  
+ 
+ 
+3.4. To identify and present the level of similarity between 
+documents 
+ 
+The system must go beyond finding matching words or patterns; it should also 
+show the percentage of similarity between two text files. For instance, if two 
+students hand in similar essays, the system might report “85% similarity 
+detected.” This feature enables teachers or reviewers to quickly grasp how much 
+plagiarism or overlap in keywords is present. 
+ 
+3.5. Promoting Academic Honesty and Integrity 
+ 
+This will help to reinforce the very important objective of encouraging student 
+creativity. By quickly detecting plagiarism, it helps avoid copying and 
+encourages learners to originate ideas. This approach will enable schools to 
+ensure fairness in well-defined assessment criteria. 
+ 
+3.6. To provide the groundwork for advanced research and 
+development 
+ 
+This project provides the base that could be enhanced further incorporating 
+Natural Language Processing, semantic analysis, or machine learning. In future 
+versions, the system can be upgraded with paraphrased text detection, synonym-
+based similarity, and cross-language plagiarism making the system more 
+intelligent and reliable. 
+ 
+In short, 
+The objectives of the project will revolve around building, implementation, 
+analysis, and improvement of the system of text similarity detection using 
+classical algorithms, which balance both theoretical understanding and practical 
+application in educational contexts. 
+ 
+4. BACKGROUND STUDY 
+ 
+Plagiarism detection has now become a crucial component of higher education in 
+today's educational systems, as digital content is so readily available that it has 
+become easy to copy and reuse text without any apprehension. Educational 
+institutions are thu s increasingly making use of automated systems that detect 
+similarities between student submissions, research papers, and online materials. 
+These systems compare two or more text documents to determine which parts of 
+the documents match completely or parti ally. String pattern matching is one of 
+
+ 8  
+ 
+the effective methods for performing this process. It mainly concentrates on 
+finding all occurrences of a smaller string, called a pattern, in a larger string, 
+known as the text. The process of string matching holds a central position in 
+computer science. It represents the basis of text editors, search engines, and the 
+analysis of DNA sequences. 
+ 
+Among several approaches to string matching, the Knuth -Morris-Pratt (KMP) 
+and Boyer-Moore algorithms are associated with efficiency and reliability. The 
+KMP algorithm was developed in 1977 and uses a "pre -processing" phase to 
+create a table which stores po ssible shifts of the pattern with respect to the text, 
+and improve the speed of searching by skipping character comparisons when 
+possible. The KMP algorithm scans the text only once, giving it a time complexity 
+O(n + m), where n and m are the lengths of the text and pattern respectively. The 
+Boyer-Moore algorithm was developed in the same year, and works in a more 
+practical and faster manner for large text files. The Boyer-Moore algorithm scans 
+the pattern from right to left, using the two heuristics, the b ad character rule and 
+the good suffix rule, to allow one shift to skip more than one character. This 
+innocuous optimization allows the Boyer -Moore algorithm to shine in the "real 
+world". 
+ 
+In the arena of plagiarism detections these algorithms can have a similar 
+application in identifying matching words, sentences or phrases between two 
+different documents. They will efficiently facilitate text comparison to help 
+identify segments that are either repeated or copied. While systems like Turnitin 
+or Grammarly are sophisticated programs that utilize artificial intelligence and 
+natural language processing, KMP and Boyer-Moore provide a more transparent 
+impediment through the algorithmic process of how the text comparison works at 
+the basic level. Therefore, this background study is the theoretical foundation for 
+the proposed project, which seeks to design a lightweight tool for proof 
+plagiarism detection based on classic classical string matching algorithms. 
+ 
+5. METHODOLOGY 
+The methodology followed in this project consists of a structured set of steps that 
+allow the system to detect plagiarism or keyword similarity between documents 
+using the KMP and Boyer –Moore pattern matching algorithms. The entire 
+process includes input c ollection, text preprocessing, algorithm execution, 
+similarity calculation, and generating the final results. 
+ 
+5.1 Step 1: Input 
+ 
+
+ 9  
+ 
+The system can support two or more text documents. One document will be 
+considered the input document, while the rest will serve as source / reference 
+documents in a comparison. All documents will be read in entirety and saved for 
+processing. 
+ 
+5.2 Step 2: Preprocessing 
+ 
+Before utilizing pattern matching, all documents must undergo some light 
+preprocessing to remove any unneeded elements. Preprocessing will consist of 
+the following: 
+• Reading the document in entirety 
+• Transform all text to lowercase 
+• Remove punctuation, numbers and special characters 
+• Substitute multiple spaces with a single space 
+• Split the document into one word tokens 
+• Create n-grams (e.g., groups of 5 words in linear succession) to be used 
+when comparing for patterns 
+The reasoning is to arrive at some standardized processing to make pattern 
+matching more accurate. 
+ 
+5.3 Step 3: Algorithm Selection 
+ 
+The user can choose either of the following algorithms for pattern matching: 
+ 
+KMP (Knuth – Morris – Pratt) Algorithm 
+ 
+Boyer–Moore Algorithm 
+ 
+These algorithms are then used to search each n-gram from the input document 
+in the reference documents. 
+ 
+5.4 Step 4: Matching Process 
+Each n-gram generated from the input document is searched in the source files 
+using the selected algorithm. 
+5.4.1 KMP Algorithm Steps 
+• Construct the prefix (failure) table for the pattern 
+• Compare the pattern and text from left to right 
+• On mismatch, use the prefix table to skip unnecessary comparisons 
+• On full match, record the match 
+
+ 10  
+ 
+• Continue the process until the entire text is scanned 
+KMP ALGORITHM : 
+The KMP (Knuth –Morris–Pratt) algorithm is a pattern matching algorithm, 
+which locates a pattern within a piece of text without having to check any 
+characters more than once.The algorithm consists of a prefix table (LPS array) 
+that allows it to skip compari sons efficiently when a mismatch is found.Thus, it 
+is faster than the simple pattern matching. 
+ 
+ 
+5.4.2 Boyer–Moore Algorithm Steps 
+• Create the bad character rule table for the pattern 
+• Align the pattern with the text and compare from right to left 
+• On mismatch, shift the pattern using the bad character heuristic 
+• On full match, record the match 
+• Continue scanning until the end of the text 
+Boyer–Moore Algorithm : 
+The Boyer–Moore algorithm is a fast method for string searching. It compares 
+the pattern to the text from right to left, utilizing heuristics like the bad character 
+rule to abstract out sections of the text. 
+It is among the fastest algorithms suspected to be used for long patterns into large 
+documents. 
+ 
+
+
+ 11  
+ 
+ 
+ 
+ 
+5.5.Step 5:Calculating Similarity 
+ 
+To decide the degree to which one document matches another, we count the 
+number of parts (n-grams) that are in the input file and that also appeared in the 
+reference file. 
+ 
+T = total number of n-grams taken from the input document 
+ 
+M = total number of those n-grams that have been identified within the reference 
+document 
+ 
+The formula below calculates the percentage of similarity: 
+ 
+Similarity (%) = (M / T) × 100 
+ 
+ 
+5.6 Step 6: Output 
+ 
+The system displays: 
+Similarity percentage for each reference file 
+Average similarity across all files 
+Matched n-grams or patterns (if required) 
+This helps identify repeated or copied content clearly. 
+ 
+ 
+5.7 Step 7: End 
+
+
+ 12  
+ 
+The program saves the similarity report (if needed), displays the final output, and 
+then terminates execution. 
+6. SYSTEM ARCHITECTURE / BLOCK DIAGRAM 
+ 
+The architecture of the proposed plagiarism or keyword detection model provides 
+an overview of how input documents will be evaluated and analyzed by both 
+KMP and Boyer –Moore algorithms in an executed, reproducible workflow, 
+orderly and iteratively transforming raw text to similarities via separate modules. 
+Every individual module or object within the architecture has a purpose toward 
+ensuring complete accuracy for a low computational cost. 
+ 
+The overall architecture has a straightforward structure that flows linearly from 
+data sourcing to data preprocessing and finally thorough to running algorithms 
+and interpretation and report generation. The modular structure affords the 
+simplicity of imple mentation as well as relative scalability for future 
+enhancements. 
+ 
+Block Diagram of the Proposed System 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Input Files   
+Pattern Matching (KMP / Boyer–Moore) 
+preprocessing 
+Similarity Calculation 
+
+ 13  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+7. APPLICATION / ADOPTION 
+ 
+The plagiarism detection system developed in this project can be applied in 
+various academic and professional environments where text originality and 
+document comparison are crucial. The system employs both the KMP and Boyer-
+Moore algorithms on matching n-gram sequences; hence, it adopts a transparent 
+and algorithm-driven approach to exact textual overlap detection. In addition, the 
+tool is very useful for educational purposes, especially where large -scale AI -
+based or online plagiarism detectors are not needed or available. 
+ 
+Its main application can be found in academic institutions because teachers often 
+need to grade assignments, lab reports, project submissions, and written 
+documents for students. The system will allow the instructor to compare a 
+student's file with multipl e source documents stored on the local machine for 
+matching segments. With the system not relying on active internet access or 
+databases, it can be very effective in offline mode, such as in controlled 
+examination environments. 
+ 
+It can also be adopted in computer science laboratories to enhance the teaching 
+of algorithmic concepts. With the practical implementation of KMP and Boyer–
+Moore, students will get first-hand experience with pattern-matching techniques, 
+preprocessing, and efficiency differences. This would make it a great educational 
+tool to help illustrate how theoretical algorithms are used in real-world settings. 
+ 
+In addition to academic contexts, the application could also be extended to 
+include tasks like document verification, keyword searching, and duplicate 
+content detection in environments where reports, proposals, technical documents, 
+etc. require cross -checking. With additional upgrades, such as hashing or 
+Result Output 
+Report Generation 
+
+ 14  
+ 
+semantic analysis, this system could become a more advanced plagiarism checker 
+that could be utilized at scale across institutions. 
+ 
+8.EXPERIMENTS AND RESULTS 
+This section presents the experimental evaluation of the implemented system 
+using the core pattern-matching engine based on the KMP and Boyer–Moore 
+algorithms. 
+Since the full plagiarism detector described in the methodology (multi-
+document comparison, n-grams, similarity scoring) was implemented 
+conceptually, the practical experiments focus on testing the KMP and Boyer–
+Moore algorithms on sample input text and patterns. 
+The results shown below illustrate the expected behavior of the algorithms and 
+validate their correctness. 
+8.1 Sample Execution Output 
+During testing, the program was executed using simple text-pattern inputs to observe how 
+each algorithm identifies matches.(done in online c compiler) 
+(sample code) 
+ 
+ 
+
+
+ 15  
+ 
+8.2 Matching Results Summary 
+Metric KMP Algorithm Boyer–Moore Algorithm 
+Total Matches (sample) 2 2 
+Search Direction Left → Right Right → Left 
+Memory Usage Low 
+ 
+Moderate 
+Accuracy 100% for exact matches 100% for exact matches 
+Practical Behavior Stable on repetitive patterns Faster skipping on long text 
+ 
+These values represent sample results obtained during the evaluation of both 
+algorithms. 
+ 
+8.3 Combined Match Count 
+ 
+The total match count is computed as: 
+ 
+Combined Matches=KMP Matches + Boyer-Moore Matches 
+ 
+For the sample input: 
+ 
+2 + 2 = 4 
+This combined count is used conceptually in the larger plagiarism-detection 
+workflow described earlier. 
+ 
+8.4 Time Complexity Analysis 
+Category Metric KMP Algorithm Boyer–Moore Algorithm 
+Time Complexity Best Case O(n + m) O(n / m) (sub-linear) 
+ Average Case O(n + m) O(n / m) (fast due to skips) 
+ Worst Case O(n + m) O(n × m) 
+ Search Direction Left → Right Right → Left 
+Space Complexity Auxiliary Space O(m) O(m + alphabet_size) 
+ Required Tables Prefix Table Bad-Character + Good-Suffix Tables 
+ Memory Usage Low Moderate 
+ 
+
+ 16  
+ 
+8.5 Observations 
+• Both algorithms successfully detected exact pattern matches during testing. 
+• Boyer–Moore generally performs faster on longer strings due to character -
+skipping heuristics. 
+• KMP provides stable performance and avoids redundant comparisons 
+through the prefix table. 
+• Combined usage of both algorithms strengthens the robustness of the pattern-
+matching module used in the plagiarism detection system. 
+• The experimental outputs align closely with the theoretical analysis shown 
+in the PPT. 
+9. ADVANTAGES AND LIMITATIONS 
+Advantages 
+Efficient Algorithms: 
+The system employs two of the fastest classical pattern -matching algorithms, 
+KMP and Boyer–Moore. This enables very efficient text scanning. 
+Exact Matching Accuracy: 
+Both algorithms provide perfect accuracy in matching and finding exact 
+substrings, which can be counted on to find exact text matches. 
+Low Cost: 
+KMP is guaranteed to run anywhere from O(n) time, while Boyer –Moore is 
+always sub-linear on average, so performance is very fast on long text inputs. 
+Easy to Understand and Maintain: 
+The pattern-matching engine is lightweight while being modular and easy to add 
+onto. 
+Strong Theoretical Basis: 
+The system relates well to the core DAA concepts, hence it is academically 
+worthy, and you will find it valuable in learning algorithms. 
+ 
+ 
+
+ 17  
+ 
+Limitations 
+The implementation lacks N-gram capabilities: 
+While conceptually acknowledged, the code in its current state does not generate 
+or compare n-grams, restricting full ability of it to detect plagiarism. 
+It supports only single text–pattern comparisons: 
+It processes one text and one pattern at a time, not an entire document. 
+Boyer–Moore is partially implemented: 
+Only the bad -character heuristic is coded, and the good -suffix rule remains 
+theoretical. 
+It cannot compare multiple file documents: 
+It cannot compare multiple documents automatically as robust plagiarism 
+detection services can. 
+The similarity percentage based on actual documents is not established: 
+The similarity score is theoretical and is not based on actual n -gram matches, 
+rather a single comparison is declared indicative of finishing the check; an n-gram 
+comparison should be completed. 
+It does not detect paraphrasing: 
+Only exact matches will be returned, meaning reworded and/or semantically 
+similar content will not be detected. 
+10.Future Scope 
+1.Integration of Machine Learning / NLP Techniques 
+Future versions can include NLP and ML models to detect: 
+Paraphrased content Liane Sylvan's dream was to be a classically trained singer. 
+Synonym replacements 
+Sentence-level similarity 
+Semantic similarity using word embeddings 
+This will enable the system to identify plagiarism in cases where the text has been 
+rewritten or rephrased, something that is impossible with the use of exact -
+matching algorithms. 
+
+ 18  
+ 
+ 
+2. Similarity Score Visualization 
+ 
+The system can also be enhanced to provide: 
+Graphs showing similarity percentage 
+Highlighted sections where copying occurred 
+Comparing matched content side by side 
+Colour-coded plagiarism levels 
+Such visualisations help students and faculty understand plagiarism more clearly. 
+ 
+3. Multiple File Format Support 
+ 
+Future enhancements can let the system accept various document formats such 
+as: 
+PDF 
+DOCX / DOC 
+TXT 
+RTF 
+This will make the tool more practical for real educational use, where assignments 
+are uploaded in different formats. 
+ 
+4. Multi-Document Comparison 
+ 
+The system can be extended to automatically compare one student's file with 
+multiple reference sources and generate a combined plagiarism report. 
+ 
+5. Complete N-gram Operation 
+ 
+For better   results: 
+turn the documents into n - grams: bigrams , trigrams , etc. 
+Compare the matches at the n - gram level. 
+Generate a precise percentage score of similarity. 
+This provides a more reliable method to detect plagiarism versus simply matching 
+text patterns. 
+ 
+6. User-Friendly Interface 
+ 
+Utilising a GUI or a web-based interface over a command line operational system 
+can make the system easier for the user to: 
+Upload files 
+Choose an algorithm 
+ 
+
+ 19  
+ 
+11. CONCLUSION 
+ 
+This project illustrates the use of two classical pattern -matching algorithms, 
+Knuth-Morris-Pratt (KMP) and Boyer-Moore (BM), in building a plagiarism or 
+keyword-detection system. By analy sing and executing both algorithms on 
+sample inputs, the project shows that each algorithm has unique advantages: 
+KMP possesses a predictable linear -time performance based on computing a 
+prefix table, while Boyer -Moore matches faster in practice with the us e of 
+character-skipping heuristics. 
+The conceptual workflow presented in the body of the report illustrates how these 
+algorithms fit into an overarching framework for a plagiarism detection system. 
+The project was limited in scope so it did not develop the complete n-gram based 
+multi-document system; however, it did successfully create, execute, and 
+evaluate the core pattern matching engine. The performance obtained from 
+executing sample inputs indicates that both algorithms were correct and had 
+reasonable execution times. 
+Overall, the project successfully fulfilled the intent to apply algorithmic concepts 
+to real-world problems, blurring the lines between theoretical understanding of 
+algorithms with their implementation and execution. The project can be further 
+developed in to a complete plagiarism -detection system that lends well to 
+academic contexts with further project developments such as n-gram generation, 
+semantic analysis, multi-file comparison, and support for multiple output format 
+file types. 
+ 
+ 
+12.REFERENCES 
+[1] Knuth, D. E., Morris, J. H., & Pratt, V. R. (1977). 
+Fast Pattern Matching in Strings. 
+SIAM Journal on Computing, 6(2), 323–350. 
+ 
+[2] Boyer, R. S., & Moore, J. S. (1977). 
+A Fast String Searching Algorithm. 
+Communications of the ACM, 20(10), 762–772. 
+ 
+[3] Gusfield, D. (1997). 
+Algorithms on Strings, Trees, and Sequences: Computer Science and 
+Computational Biology. 
+Cambridge University Press 
+[4] GeeksforGeeks (2024). 
+KMP Algorithm for Pattern Searching. 
+
+ 20  
+ 
+Available at: https://www.geeksforgeeks.org/kmp -algorithm-for-pattern-
+searching/ 
+ 
+[5] GeeksforGeeks (2024). 
+Boyer–Moore Algorithm for Pattern Searching. 
+Available at: https://www.geeksforgeeks.org/boyer -moore-algorithm-for-
+pattern-searching/ 
+ 
+ 
+ 
+ 
+**** 
